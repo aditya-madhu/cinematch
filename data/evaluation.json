@@ -1,0 +1,2493 @@
+{
+  "schema_version": 1,
+  "evaluated_at_utc": "2026-12-06T13:27:32.164492+00:00",
+  "catalogue_rows": 50000,
+  "index_mode": "verified_precomputed_assets",
+  "selection": "Eight recognizable anchors where available, additional languages, different eras and a seeded fill; not a random test split.",
+  "method": {
+    "name": "Sparse content similarity",
+    "overview_weight": 0.55,
+    "keyword_weight": 0.1,
+    "genre_weight": 0.25,
+    "people_weight": 0.1,
+    "overview_max_features": 20000,
+    "keyword_max_features": 8000,
+    "text_ngram_range": [
+      1,
+      1
+    ],
+    "baseline": "Shared genres, then vote-adjusted rating"
+  },
+  "metrics": {
+    "query_count": 20,
+    "queries_with_five_results": 20,
+    "unique_recommended_movies": 100,
+    "invariant_violations": 0,
+    "index_build_seconds": 2.339,
+    "initialization_seconds": 0.258,
+    "index_load_seconds": 0.258,
+    "median_query_ms": 15.17,
+    "p95_query_ms": 18.26,
+    "median_baseline_ms": 17.62,
+    "mean_top5_overlap_with_baseline": 0.05,
+    "sparse_index_mib": 14.44,
+    "feature_count": 139463,
+    "peak_process_rss_mib_linux": 421.52
+  },
+  "limitations": [
+    "This catalogue has no user-level preferences or interaction history. Retrieval accuracy and user satisfaction are not measured.",
+    "Overlap with the genre baseline is a descriptive comparison, not a relevance score.",
+    "Sparse index size excludes the dataframe, fitting intermediates, Python runtime and application overhead.",
+    "Timings describe this evaluation environment and do not guarantee deployed-host performance.",
+    "English stop words and lexical matching can miss paraphrases and descriptions in other languages."
+  ],
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "violations": [],
+  "examples": [
+    {
+      "query": {
+        "id": 27205,
+        "title": "Inception",
+        "year": 2010,
+        "language": "en",
+        "genres": "Action, Science Fiction, Adventure",
+        "overview_excerpt": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious."
+      },
+      "content_model_ms": 15.11,
+      "baseline_ms": 17.51,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 16437,
+          "title": "Cyborg 2",
+          "year": 1993,
+          "language": "en",
+          "genres": "Action, Adventure, Science Fiction",
+          "overview_excerpt": "In the year 2074, the cybernetics market is dominated by two rival companies: USA's Pinwheel Robotics and Japan's Kobayashi Electronics. Cyborgs are commonplace, used for anything from soldiers to prostitutes. Casella Reese is a prototype cyborg developed for corporate espionage and assassination. S",
+          "similarity": 0.29139,
+          "reason": "Shares Action / Adventure; Shared description terms: espionage, corporate"
+        },
+        {
+          "id": 388347,
+          "title": "The Call Up",
+          "year": 2016,
+          "language": "en",
+          "genres": "Adventure, Action, Science Fiction",
+          "overview_excerpt": "When a group of elite online gamers each receive a mysterious invitation to trial a state-of-the-art virtual reality video game, it’s a dream come true and impossible to resist. Arriving at the test site, the group step into hi-tech gear and prepare for a revolutionary, next-level gaming experience ",
+          "similarity": 0.287587,
+          "reason": "Shares Adventure / Action; Shared description terms: virtual, impossible, reality"
+        },
+        {
+          "id": 8373,
+          "title": "Transformers: Revenge of the Fallen",
+          "year": 2009,
+          "language": "en",
+          "genres": "Science Fiction, Action, Adventure",
+          "overview_excerpt": "Sam Witwicky leaves the Autobots behind for a normal life. But when his mind is filled with cryptic symbols, the Decepticons target him and he is dragged back into the Transformers' war.",
+          "similarity": 0.278362,
+          "reason": "Shares Science Fiction / Action; Shared description terms: target, life"
+        },
+        {
+          "id": 624860,
+          "title": "The Matrix Resurrections",
+          "year": 2021,
+          "language": "en",
+          "genres": "Science Fiction, Action, Adventure",
+          "overview_excerpt": "Plagued by strange memories, Neo's life takes an unexpected turn when he finds himself back inside the Matrix.",
+          "similarity": 0.277949,
+          "reason": "Shares Science Fiction / Action; Shared description terms: dream, life, virtual"
+        },
+        {
+          "id": 177677,
+          "title": "Mission: Impossible - Rogue Nation",
+          "year": 2015,
+          "language": "en",
+          "genres": "Action, Adventure",
+          "overview_excerpt": "Ethan and team take on their most impossible mission yet—eradicating 'The Syndicate', an International and highly-skilled rogue organization committed to destroying the IMF.",
+          "similarity": 0.275016,
+          "reason": "Shares Action / Adventure; Shared description terms: skilled, impossible, mission"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Adventure / Action"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.375,
+          "reason": "Genre baseline: Shares Action / Adventure"
+        },
+        {
+          "id": 1351177,
+          "title": "Metal Gear Solid 2: Sons of Liberty",
+          "year": 0,
+          "language": "en",
+          "genres": "Action",
+          "overview_excerpt": "Two years after the death of Solid Snake, a rookie FOX-HOUND agent, on his first mission, infiltrates an offshore decontamination facility to rescue the President.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Action"
+        },
+        {
+          "id": 155,
+          "title": "The Dark Knight",
+          "year": 2008,
+          "language": "en",
+          "genres": "Drama, Action, Crime, Thriller",
+          "overview_excerpt": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos u",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Action; Same director: Christopher Nolan"
+        },
+        {
+          "id": 1256920,
+          "title": "The Hardest Thing",
+          "year": 2022,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "Anne's journey comes to an end.",
+          "similarity": 0.428571,
+          "reason": "Genre baseline: Shares Action / Adventure"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 129,
+        "title": "Spirited Away",
+        "year": 2001,
+        "language": "ja",
+        "genres": "Animation, Family, Fantasy",
+        "overview_excerpt": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family."
+      },
+      "content_model_ms": 15.57,
+      "baseline_ms": 15.01,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 8392,
+          "title": "My Neighbor Totoro",
+          "year": 1988,
+          "language": "ja",
+          "genres": "Fantasy, Animation, Family",
+          "overview_excerpt": "Two sisters move to the country with their father in order to be closer to their hospitalized mother, and discover the surrounding trees are inhabited by Totoros, magical spirits of the forest. When the youngest runs away from home, the older sister seeks help from the spirits to find her.",
+          "similarity": 0.37353,
+          "reason": "Shares Fantasy / Animation; Same director: Hayao Miyazaki"
+        },
+        {
+          "id": 12429,
+          "title": "Ponyo",
+          "year": 2008,
+          "language": "ja",
+          "genres": "Animation, Fantasy, Family",
+          "overview_excerpt": "When Sosuke, a young boy who lives on a clifftop overlooking the sea, rescues a stranded goldfish named Ponyo, he discovers more than he bargained for. Ponyo is a curious, energetic young creature who yearns to be human, but even as she causes chaos around the house, her father, a powerful sorcerer,",
+          "similarity": 0.313933,
+          "reason": "Shares Animation / Fantasy; Same director: Hayao Miyazaki"
+        },
+        {
+          "id": 164372,
+          "title": "The Snow Queen",
+          "year": 2012,
+          "language": "ru",
+          "genres": "Animation, Fantasy, Family",
+          "overview_excerpt": "The ice-cold Snow Queen wishes to turn the world into a frozen landscape, with no light, no joy, no happiness, and no free will. A young man, Kai, is rumored to be the son of a man who is the queen's only remaining threat. He is abducted and held captive in the queen's palace, and it's up to his sis",
+          "similarity": 0.31231,
+          "reason": "Shares Animation / Fantasy; Shared description terms: free, world, new"
+        },
+        {
+          "id": 573683,
+          "title": "The Wonderland",
+          "year": 2019,
+          "language": "ja",
+          "genres": "Animation, Fantasy, Family",
+          "overview_excerpt": "The story follows Akane, a girl with no self-confidence. On the day before her birthday, she meets a mysterious alchemist, Hippocrates, and his student, Pipo, who both tell her they're on a mission to save the world. Together, they set out from the basement for \"Wonderland,\" and Akane finds herself ",
+          "similarity": 0.310253,
+          "reason": "Shares Animation / Fantasy; Shared description terms: mysterious, girl, parallel"
+        },
+        {
+          "id": 430447,
+          "title": "Mary and The Witch's Flower",
+          "year": 2017,
+          "language": "ja",
+          "genres": "Fantasy, Adventure, Animation, Family",
+          "overview_excerpt": "Mary Smith, a young girl who lives with her great-aunt in the countryside, follows a mysterious cat into the nearby forest where she finds a strange flower and an old broom, none of which is as ordinary as it seems.",
+          "similarity": 0.30923,
+          "reason": "Shares Fantasy / Animation; Shared description terms: strange, mysterious, girl"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.142857,
+          "reason": "Genre baseline: Shares Animation; Shared description terms: world"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Animation / Fantasy; Shared description terms: world, young"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.375,
+          "reason": "Genre baseline: Shares Animation / Family"
+        },
+        {
+          "id": 1327770,
+          "title": "Family Guy: Road to the Multiverse",
+          "year": 2009,
+          "language": "en",
+          "genres": "Animation, Comedy",
+          "overview_excerpt": "Brian and Stewie explore a series of alternate universes.",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Animation"
+        },
+        {
+          "id": 1256920,
+          "title": "The Hardest Thing",
+          "year": 2022,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "Anne's journey comes to an end.",
+          "similarity": 0.428571,
+          "reason": "Genre baseline: Shares Animation / Family"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 20453,
+        "title": "3 Idiots",
+        "year": 2009,
+        "language": "hi",
+        "genres": "Drama, Comedy",
+        "overview_excerpt": "Rascal. Joker. Dreamer. Genius... You've never met a college student quite like \"Rancho.\" From the moment he arrives at India's most prestigious university, Rancho's outlandish schemes turn the campus upside down—along with the lives of his two newfound best friends. Together, they make life miserab"
+      },
+      "content_model_ms": 18.25,
+      "baseline_ms": 20.55,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 19625,
+          "title": "Munna Bhai M.B.B.S.",
+          "year": 2003,
+          "language": "hi",
+          "genres": "Comedy, Drama",
+          "overview_excerpt": "A gangster sets out to fulfill his father's dream of becoming a doctor.",
+          "similarity": 0.330134,
+          "reason": "Shares Comedy / Drama; Same director: Rajkumar Hirani"
+        },
+        {
+          "id": 46422,
+          "title": "Rockford",
+          "year": 1999,
+          "language": "en",
+          "genres": "Drama, Comedy",
+          "overview_excerpt": "The movie chronicles the arrival of a (Hindu) student to a strict all-boys Christian boarding school in India and his assimilation into the school. The change is quite dramatic to the protagonist and there are a lot of events that could look extremely abusive to the viewer.",
+          "similarity": 0.321877,
+          "reason": "Shares Drama / Comedy; Shared description terms: quite, india, school"
+        },
+        {
+          "id": 425980,
+          "title": "Brad's Status",
+          "year": 2017,
+          "language": "en",
+          "genres": "Comedy, Drama",
+          "overview_excerpt": "Although Brad has a satisfying career, a sweet wife and a comfortable life in suburban Sacramento, things aren't quite what he imagined during his college glory days. When he accompanies his musical prodigy son on a university tour, he can't help comparing his life with those of his four best colleg",
+          "similarity": 0.320228,
+          "reason": "Shares Comedy / Drama; Shared description terms: college, quite, university"
+        },
+        {
+          "id": 664698,
+          "title": "Contra",
+          "year": 2020,
+          "language": "de",
+          "genres": "Comedy, Drama",
+          "overview_excerpt": "With his uncouth manner, Professor Pohl doesn’t enjoy the best reputation at the university where he works. To make matters worse, he makes a racist remark when student Naima arrives late for his lecture. Unfortunately for him, a video of his verbal outburst spreads like wildfire on the Internet, an",
+          "similarity": 0.31711,
+          "reason": "Shares Comedy / Drama; Shared description terms: university, student, arrives"
+        },
+        {
+          "id": 161495,
+          "title": "Roommates",
+          "year": 1995,
+          "language": "en",
+          "genres": "Drama, Comedy",
+          "overview_excerpt": "An elderly, yet young-at-heart man, moves in with his grandson, and both their lives turn upside-down.",
+          "similarity": 0.312654,
+          "reason": "Shares Drama / Comedy; Shared description terms: upside, turn, lives"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: dean"
+        },
+        {
+          "id": 1327687,
+          "title": "Community: A Paintball Saga",
+          "year": 2011,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "In this thrilling two-part \"spaghetti western\" parody, Pierce Hawthorne seeks revenge on the study group during Greendale's annual paintball tournament, setting off a chain of betrayals and epic showdowns. As the stakes escalate, the group uncovers a sinister plot behind the tournament, forcing them",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Comedy; Shared description terms: school"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Comedy / Drama"
+        },
+        {
+          "id": 1245125,
+          "title": "Nathan for You: Finding Frances",
+          "year": 2017,
+          "language": "en",
+          "genres": "Documentary, Comedy",
+          "overview_excerpt": "A BILL GATES IMPERSONATOR’S CONFESSION WILL CHANGE EVERYTHING. Nathan attempts to help a Bill Gates impersonator reunite with his long-lost love.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Comedy"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 496243,
+        "title": "Parasite",
+        "year": 2019,
+        "language": "ko",
+        "genres": "Comedy, Thriller, Drama",
+        "overview_excerpt": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident."
+      },
+      "content_model_ms": 17.59,
+      "baseline_ms": 22.09,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 874948,
+          "title": "Grudge",
+          "year": 2021,
+          "language": "tr",
+          "genres": "Thriller, Drama",
+          "overview_excerpt": "Ahead of a promotion, a police chief becomes entangled in a deadly incident and uncovers an intrigue fueled by grudge that threatens his colleagues.",
+          "similarity": 0.304418,
+          "reason": "Shares Thriller / Drama; Shared description terms: entangled, incident"
+        },
+        {
+          "id": 2239,
+          "title": "Hallam Foe",
+          "year": 2007,
+          "language": "en",
+          "genres": "Drama, Comedy, Thriller",
+          "overview_excerpt": "Hallam's talent for spying on people reveals his darkest fears-and his most peculiar desires. Driven to expose the true cause of his mother's death, he instead finds himself searching the rooftops of the city for love.",
+          "similarity": 0.297232,
+          "reason": "Shares Drama / Comedy; Shared description terms: peculiar"
+        },
+        {
+          "id": 432011,
+          "title": "Super Deluxe",
+          "year": 2019,
+          "language": "ta",
+          "genres": "Comedy, Thriller, Drama",
+          "overview_excerpt": "An unfaithful newly-wed wife, an estranged parent, a priest and an angry son suddenly find themselves in the most unexpected predicaments, each poised to experience their destiny, all on one fateful day.",
+          "similarity": 0.289113,
+          "reason": "Shares Comedy / Thriller; Shared description terms: unexpected, dark, comedy"
+        },
+        {
+          "id": 331136,
+          "title": "Sensitive Floor",
+          "year": 2014,
+          "language": "fa",
+          "genres": "Comedy, Drama",
+          "overview_excerpt": "After an unexpected incident happens for a middle-aged man's wife's corpse, he gets very depressed, anxious and violent.",
+          "similarity": 0.283325,
+          "reason": "Shares Comedy / Drama; Shared description terms: incident, unexpected"
+        },
+        {
+          "id": 28868,
+          "title": "Being Cyrus",
+          "year": 2005,
+          "language": "en",
+          "genres": "Comedy, Drama, Thriller",
+          "overview_excerpt": "The Sethna family resides in the hills of Panchgani. A retired sculptor Dinshaw heads the family of Dinshaw's wife Katy , brother Farokh, sister-in-law Tina and second brother Fardoonjee . When the bizarre Cyrus comes into their lives, it is soon revealed that things aren't quite right with the Seth",
+          "similarity": 0.28143,
+          "reason": "Shares Comedy / Drama; Shared description terms: family"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.142857,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1327687,
+          "title": "Community: A Paintball Saga",
+          "year": 2011,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "In this thrilling two-part \"spaghetti western\" parody, Pierce Hawthorne seeks revenge on the study group during Greendale's annual paintball tournament, setting off a chain of betrayals and epic showdowns. As the stakes escalate, the group uncovers a sinister plot behind the tournament, forcing them",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.142857,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.222222,
+          "reason": "Genre baseline: Shares Comedy / Drama"
+        },
+        {
+          "id": 1245125,
+          "title": "Nathan for You: Finding Frances",
+          "year": 2017,
+          "language": "en",
+          "genres": "Documentary, Comedy",
+          "overview_excerpt": "A BILL GATES IMPERSONATOR’S CONFESSION WILL CHANGE EVERYTHING. Nathan attempts to help a Bill Gates impersonator reunite with his long-lost love.",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Comedy"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 194,
+        "title": "Amélie",
+        "year": 2001,
+        "language": "fr",
+        "genres": "Comedy, Romance",
+        "overview_excerpt": "At a tiny Parisian café, the adorable yet painfully shy Amélie accidentally discovers a gift for helping others. Soon Amelie is spending her days as a matchmaker, guardian angel, and all-around do-gooder. But when she bumps into a handsome stranger, will she find the courage to become the star of he"
+      },
+      "content_model_ms": 15.71,
+      "baseline_ms": 17.0,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 680980,
+          "title": "Sohreyan Da Pind Aa Gaya",
+          "year": 2022,
+          "language": "pa",
+          "genres": "Comedy, Romance",
+          "overview_excerpt": "Lovers Raja and Roopi send a matchmaker to Roopi’s house to pitch Raja as the perfect match for her. Things take an unexpected turn when the matchmaker fixes Roopi's alliance with another man.",
+          "similarity": 0.324014,
+          "reason": "Shares Comedy / Romance; Shared description terms: matchmaker"
+        },
+        {
+          "id": 92424,
+          "title": "The Art of Love",
+          "year": 2011,
+          "language": "fr",
+          "genres": "Romance, Comedy",
+          "overview_excerpt": "The Art of Love is composed of several chapters, which follows several Parisian couples.",
+          "similarity": 0.321004,
+          "reason": "Shares Romance / Comedy; Shared description terms: parisian, love"
+        },
+        {
+          "id": 427012,
+          "title": "Kattappanayile Rithwik Roshan",
+          "year": 2016,
+          "language": "ml",
+          "genres": "Romance, Comedy",
+          "overview_excerpt": "story of a young man who dreams to become a movie star.",
+          "similarity": 0.310959,
+          "reason": "Shares Romance / Comedy; Shared description terms: star, story, relationship"
+        },
+        {
+          "id": 66436,
+          "title": "The Grand Manoeuvre",
+          "year": 1955,
+          "language": "fr",
+          "genres": "Comedy, Romance",
+          "overview_excerpt": "Armand, a boastful womaniser, makes a bet that he can seduce any girl he wants. He soon crosses paths with a beautiful Parisian divorcee, who is nothing like anyone he has ever met before.",
+          "similarity": 0.309506,
+          "reason": "Shares Comedy / Romance; Shared description terms: parisian, soon"
+        },
+        {
+          "id": 446038,
+          "title": "Mission Pays Basque",
+          "year": 2017,
+          "language": "fr",
+          "genres": "Comedy, Romance",
+          "overview_excerpt": "Sibylle, a young Parisian with long teeth, intends to shine in her new job by buying a hardware store in the Basque Country to set up a supermarket. She imagines that she has \"rolled\" the old owner but the latter is under curatorship. Sibylle must therefore deal with Ramon, the nephew, to recover hi",
+          "similarity": 0.30869,
+          "reason": "Shares Comedy / Romance; Shared description terms: parisian, soon"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1327687,
+          "title": "Community: A Paintball Saga",
+          "year": 2011,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "In this thrilling two-part \"spaghetti western\" parody, Pierce Hawthorne seeks revenge on the study group during Greendale's annual paintball tournament, setting off a chain of betrayals and epic showdowns. As the stakes escalate, the group uncovers a sinister plot behind the tournament, forcing them",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.111111,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1245125,
+          "title": "Nathan for You: Finding Frances",
+          "year": 2017,
+          "language": "en",
+          "genres": "Documentary, Comedy",
+          "overview_excerpt": "A BILL GATES IMPERSONATOR’S CONFESSION WILL CHANGE EVERYTHING. Nathan attempts to help a Bill Gates impersonator reunite with his long-lost love.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Comedy; Shared description terms: love"
+        },
+        {
+          "id": 1327770,
+          "title": "Family Guy: Road to the Multiverse",
+          "year": 2009,
+          "language": "en",
+          "genres": "Animation, Comedy",
+          "overview_excerpt": "Brian and Stewie explore a series of alternate universes.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Comedy"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 598,
+        "title": "City of God",
+        "year": 2002,
+        "language": "pt",
+        "genres": "Drama, Crime",
+        "overview_excerpt": "In the slums of Rio, two kids' paths diverge as one struggles to become a photographer and the other a kingpin."
+      },
+      "content_model_ms": 13.38,
+      "baseline_ms": 18.42,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 41214,
+          "title": "Knock on Any Door",
+          "year": 1949,
+          "language": "en",
+          "genres": "Crime, Drama",
+          "overview_excerpt": "An attorney defends a hoodlum of murder, using the oppressiveness of the slums to appeal to the court.",
+          "similarity": 0.368197,
+          "reason": "Shares Crime / Drama; Shared description terms: slums"
+        },
+        {
+          "id": 27973,
+          "title": "Dead End",
+          "year": 1937,
+          "language": "en",
+          "genres": "Crime, Drama",
+          "overview_excerpt": "Mobster \"Baby Face\" Martin returns home to visit the New York neighborhood where he grew up, dropping in on his mother, who rejects him because of his gangster lifestyle, and his old girlfriend, Francey, now a syphilitic prostitute. Martin also crosses paths with Dave, a childhood friend struggling ",
+          "similarity": 0.368119,
+          "reason": "Shares Crime / Drama; Shared description terms: slums, paths, kids"
+        },
+        {
+          "id": 800,
+          "title": "The Young and the Damned",
+          "year": 1950,
+          "language": "es",
+          "genres": "Crime, Drama",
+          "overview_excerpt": "A group of juvenile delinquents live a violent, criminal life in the festering slums of Mexico City, among them the young Pedro, whose morality is gradually corrupted and destroyed by the others.",
+          "similarity": 0.331203,
+          "reason": "Shares Crime / Drama; Shared description terms: slums, woman"
+        },
+        {
+          "id": 17358,
+          "title": "My Name Ain't Johnny",
+          "year": 2008,
+          "language": "pt",
+          "genres": "Crime, Drama",
+          "overview_excerpt": "The true story of João Guilherme Estrella (\"Johnny\"), a young middle-class bon vivant who became a big-time cocaine dealer in Rio de Janeiro in the early 1990s.",
+          "similarity": 0.328989,
+          "reason": "Shares Crime / Drama; Shared description terms: rio"
+        },
+        {
+          "id": 20304,
+          "title": "Never Die Alone",
+          "year": 2004,
+          "language": "en",
+          "genres": "Action, Crime, Drama",
+          "overview_excerpt": "A drug kingpin's return home touches off a turf war.",
+          "similarity": 0.318304,
+          "reason": "Shares Crime / Drama; Shared description terms: kingpin, street, gangster"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.111111,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 278,
+          "title": "The Shawshank Redemption",
+          "year": 1994,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- in",
+          "similarity": 1.0,
+          "reason": "Genre baseline: Shares Drama / Crime"
+        },
+        {
+          "id": 238,
+          "title": "The Godfather",
+          "year": 1972,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody r",
+          "similarity": 1.0,
+          "reason": "Genre baseline: Shares Drama / Crime; Shared description terms: gang, war"
+        },
+        {
+          "id": 155,
+          "title": "The Dark Knight",
+          "year": 2008,
+          "language": "en",
+          "genres": "Drama, Action, Crime, Thriller",
+          "overview_excerpt": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos u",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Drama / Crime"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 346,
+        "title": "Seven Samurai",
+        "year": 1954,
+        "language": "ja",
+        "genres": "Action, Drama",
+        "overview_excerpt": "A samurai answers a village's request for protection after he falls on hard times. The town needs protection from bandits, so the samurai gathers six others to help him teach the people how to defend themselves, and the villagers provide the soldiers with food."
+      },
+      "content_model_ms": 15.47,
+      "baseline_ms": 19.92,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 39274,
+          "title": "The Challenge",
+          "year": 1982,
+          "language": "en",
+          "genres": "Action, Drama",
+          "overview_excerpt": "Rick, a down-and-out American boxer, is hired to transport a sword to Japan, unaware that the whole thing is a set up in a bitter blood-feud between two brothers, one who follows the traditional path of the samurai and the other a businessman. At the behest of the businessman, Rick undertakes samura",
+          "similarity": 0.379102,
+          "reason": "Shares Action / Drama; Shared description terms: samurai, sword, japan"
+        },
+        {
+          "id": 49355,
+          "title": "Goyokin",
+          "year": 1969,
+          "language": "ja",
+          "genres": "Drama, Action",
+          "overview_excerpt": "A guilt-haunted samurai warrior attempts to stop a massacre taking place.",
+          "similarity": 0.358935,
+          "reason": "Shares Drama / Action; Shared description terms: samurai"
+        },
+        {
+          "id": 11712,
+          "title": "Sanjuro",
+          "year": 1962,
+          "language": "ja",
+          "genres": "Drama, Action, Comedy",
+          "overview_excerpt": "Toshiro Mifune swaggers and snarls to brilliant comic effect in Kurosawa's tightly paced, beautifully composed \"Sanjuro.\" In this companion piece and sequel to \"Yojimbo,\" jaded samurai Sanjuro helps an idealistic group of young warriors weed out their clan's evil influences, and in the process turns",
+          "similarity": 0.35301,
+          "reason": "Shares Drama / Action; Same director: Akira Kurosawa"
+        },
+        {
+          "id": 875524,
+          "title": "Rudra Thandavam",
+          "year": 2021,
+          "language": "ta",
+          "genres": "Action, Drama",
+          "overview_excerpt": "Rudran, a fearless cop who battles against drug mafia, gets trapped in a PCR (Protection of Civil Rights) case, unfortunately. Will he prove himself innocent?",
+          "similarity": 0.338136,
+          "reason": "Shares Action / Drama; Shared description terms: protection"
+        },
+        {
+          "id": 578514,
+          "title": "Samurai Marathon",
+          "year": 2019,
+          "language": "ja",
+          "genres": "Action, Drama",
+          "overview_excerpt": "When feudal lord Itakura Katsuakira decides to prepare his samurai troops for the onslaught of modernization by having them compete in a marathon, his independent-minded daughter Yuki secretly joins the race.",
+          "similarity": 0.325731,
+          "reason": "Shares Action / Drama; Shared description terms: samurai, jidaigeki, century"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Action"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Action / Drama"
+        },
+        {
+          "id": 278,
+          "title": "The Shawshank Redemption",
+          "year": 1994,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- in",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 238,
+          "title": "The Godfather",
+          "year": 1972,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody r",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Drama"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 238,
+        "title": "The Godfather",
+        "year": 1972,
+        "language": "en",
+        "genres": "Drama, Crime",
+        "overview_excerpt": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody r"
+      },
+      "content_model_ms": 18.37,
+      "baseline_ms": 18.67,
+      "top5_overlap_with_baseline": 1,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 240,
+          "title": "The Godfather Part II",
+          "year": 1974,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "In the continuing saga of the Corleone crime family, a young Vito Corleone grows up in Sicily and in 1910s New York. In the 1950s, Michael Corleone attempts to expand the family business into Las Vegas, Hollywood and Cuba.",
+          "similarity": 0.556266,
+          "reason": "Shares Drama / Crime; Same director: Francis Ford Coppola"
+        },
+        {
+          "id": 364150,
+          "title": "The Godfather Trilogy: 1901-1980",
+          "year": 1992,
+          "language": "en",
+          "genres": "Crime, Drama",
+          "overview_excerpt": "The multigenerational saga of the rise and fall of the Corleone crime family. Story is told in chronological order, and numerous scenes that were deleted from each film have been restored.",
+          "similarity": 0.49568,
+          "reason": "Shares Crime / Drama; Same director: Francis Ford Coppola"
+        },
+        {
+          "id": 242,
+          "title": "The Godfather Part III",
+          "year": 1990,
+          "language": "en",
+          "genres": "Crime, Drama, Thriller",
+          "overview_excerpt": "In the midst of trying to legitimize his business dealings in 1979 New York and Italy, aging mafia don, Michael Corleone seeks forgiveness for his sins while taking a young protege under his wing.",
+          "similarity": 0.38492,
+          "reason": "Shares Crime / Drama; Same director: Francis Ford Coppola"
+        },
+        {
+          "id": 33357,
+          "title": "The Valachi Papers",
+          "year": 1972,
+          "language": "en",
+          "genres": "Crime, Drama",
+          "overview_excerpt": "When Joe Valachi has a price put on his head by Don Vito Genovese, he must take desperate steps to protect himself while in prison. An unsuccessful attempt to slit his throat puts him over the edge to break the sacred code of silence.",
+          "similarity": 0.341533,
+          "reason": "Shares Crime / Drama; Shared description terms: vito, steps, mafia"
+        },
+        {
+          "id": 592128,
+          "title": "Mob Town",
+          "year": 2019,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Based on the true story of the notorious 1957 ‘mob summit’ in upstate New York. Spearheaded by Vito Genovese, more than 50 leaders of the organized crime syndicates from around the country converged on the sleepy town to discuss upcoming expansion plans. Their plans are foiled when local police troo",
+          "similarity": 0.328508,
+          "reason": "Shares Drama / Crime; Shared description terms: vito, organized, crime"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.111111,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 278,
+          "title": "The Shawshank Redemption",
+          "year": 1994,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- in",
+          "similarity": 1.0,
+          "reason": "Genre baseline: Shares Drama / Crime; Shared description terms: life, 1940s, novel"
+        },
+        {
+          "id": 155,
+          "title": "The Dark Knight",
+          "year": 2008,
+          "language": "en",
+          "genres": "Drama, Action, Crime, Thriller",
+          "overview_excerpt": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos u",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Drama / Crime; Shared description terms: crime, organized, power"
+        },
+        {
+          "id": 240,
+          "title": "The Godfather Part II",
+          "year": 1974,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "In the continuing saga of the Corleone crime family, a young Vito Corleone grows up in Sicily and in 1910s New York. In the 1950s, Michael Corleone attempts to expand the family business into Las Vegas, Hollywood and Cuba.",
+          "similarity": 1.0,
+          "reason": "Genre baseline: Shares Drama / Crime; Same director: Francis Ford Coppola"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 69576,
+        "title": "Who Saw Her Die?",
+        "year": 1972,
+        "language": "it",
+        "genres": "Mystery, Thriller, Horror",
+        "overview_excerpt": "Between a four-year gap in the murder of a young girl, the daughter of a well-known sculptor is discovered dead, and her parents conduct an investigation, only to discover they are in over their heads as the body-count keeps rising."
+      },
+      "content_model_ms": 14.07,
+      "baseline_ms": 16.22,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 99449,
+          "title": "The Iguana with the Tongue of Fire",
+          "year": 1971,
+          "language": "it",
+          "genres": "Mystery, Thriller, Horror",
+          "overview_excerpt": "In Dublin, the acid-scarred, razor-slashed corpse of a young woman is discovered in the boot of the Swiss Ambassador's limousine. The Ambassador, his family and employees all become immediate suspects. Faced with the problem of diplomatic immunity, the police officer in charge of the case brings in ",
+          "similarity": 0.378805,
+          "reason": "Shares Mystery / Thriller; Shared description terms: psychotronic, discovered, film"
+        },
+        {
+          "id": 64568,
+          "title": "Taste of Fear",
+          "year": 1961,
+          "language": "en",
+          "genres": "Horror, Mystery, Thriller",
+          "overview_excerpt": "A wheelchair-bound young girl returns to her father's estate after ten years, and although she's told he's away, she keeps seeing his dead body on the estate.",
+          "similarity": 0.365702,
+          "reason": "Shares Horror / Mystery; Shared description terms: keeps, body, dead"
+        },
+        {
+          "id": 12597,
+          "title": "Hellraiser: Inferno",
+          "year": 2000,
+          "language": "en",
+          "genres": "Horror, Thriller, Mystery",
+          "overview_excerpt": "A shady police detective becomes embroiled in a strange world of murder, sadism and madness after being assigned a murder investigation against a madman known only as \"The Engineer\".",
+          "similarity": 0.332015,
+          "reason": "Shares Horror / Thriller; Shared description terms: murder, investigation, known"
+        },
+        {
+          "id": 44435,
+          "title": "Trauma",
+          "year": 1993,
+          "language": "it",
+          "genres": "Horror, Mystery, Thriller",
+          "overview_excerpt": "An anorexic young woman escapes from a psychiatric clinic and meets a young man who wants to help. She is caught and returned to her parents, who are soon beheaded by a garrotting stranger making the rounds about town, apparently striking only when it rains. The orphaned young woman and her new love",
+          "similarity": 0.317795,
+          "reason": "Shares Horror / Mystery; Shared description terms: discovered, investigation, parents"
+        },
+        {
+          "id": 9439,
+          "title": "The Nameless",
+          "year": 1999,
+          "language": "es",
+          "genres": "Thriller, Mystery, Horror",
+          "overview_excerpt": "The mutilated body of a six year old girl is found in a water hole. The girl is identified as the missing daughter of Claudia. However, only two peices of evidence could be used to identify her; a bracelet with her name on it near the crime scene, and the fact that her right leg was three inches lon",
+          "similarity": 0.311814,
+          "reason": "Shares Thriller / Mystery; Shared description terms: body, daughter, girl"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Horror / Mystery"
+        },
+        {
+          "id": 155,
+          "title": "The Dark Knight",
+          "year": 2008,
+          "language": "en",
+          "genres": "Drama, Action, Crime, Thriller",
+          "overview_excerpt": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos u",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Thriller; Shared description terms: rising, known"
+        },
+        {
+          "id": 680,
+          "title": "Pulp Fiction",
+          "year": 1994,
+          "language": "en",
+          "genres": "Thriller, Crime",
+          "overview_excerpt": "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper. Their adventures unfurl in three stories that ingeniously trip back and forth in time.",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Thriller"
+        },
+        {
+          "id": 1295744,
+          "title": "Don't Hug Me I'm Scared",
+          "year": 2022,
+          "language": "en",
+          "genres": "Comedy, Horror",
+          "overview_excerpt": "Follow Red Guy, Yellow Guy, and Green Duck as they learn about family, electricity, and death. Beware the strange and dangerous twists that come their way as their seemingly-safe house reveals that they live in an actual nightmare.",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Horror"
+        },
+        {
+          "id": 496243,
+          "title": "Parasite",
+          "year": 2019,
+          "language": "ko",
+          "genres": "Comedy, Thriller, Drama",
+          "overview_excerpt": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident.",
+          "similarity": 0.2,
+          "reason": "Genre baseline: Shares Thriller"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 955971,
+        "title": "Honeymoon with My Mother",
+        "year": 2022,
+        "language": "es",
+        "genres": "Comedy",
+        "overview_excerpt": "A young man is stood up at the altar. His overprotective mother decides to join him is what would have been his honeymoon, so as not to waste the trip. He ails while his mum enjoys the trip of her life."
+      },
+      "content_model_ms": 14.64,
+      "baseline_ms": 15.36,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 93222,
+          "title": "High Rise Life – The Movie",
+          "year": 2012,
+          "language": "sv",
+          "genres": "Comedy",
+          "overview_excerpt": "For a long time, a group of friends have been on a yearly summer trip to Laholm. This year, they want to go somewhere else, at least everyone except Ulf, who force the others to join the trip - by saying he has cancer.",
+          "similarity": 0.367873,
+          "reason": "Shares Comedy; Shared description terms: trip, join, marriage"
+        },
+        {
+          "id": 227262,
+          "title": "Frau Ella",
+          "year": 2013,
+          "language": "de",
+          "genres": "Comedy",
+          "overview_excerpt": "A young man goes on a road trip with an old lady he saves from a hospital.",
+          "similarity": 0.360005,
+          "reason": "Shares Comedy; Shared description terms: trip, man, young"
+        },
+        {
+          "id": 361181,
+          "title": "Trouble on Wheels",
+          "year": 2015,
+          "language": "tr",
+          "genres": "Comedy",
+          "overview_excerpt": "After the death of his wife and father, Kudret, who has always lived by the book, decides to go on a road trip to save a girl.",
+          "similarity": 0.35836,
+          "reason": "Shares Comedy; Shared description terms: trip, decides"
+        },
+        {
+          "id": 279545,
+          "title": "Les Francis",
+          "year": 2014,
+          "language": "fr",
+          "genres": "Comedy",
+          "overview_excerpt": "Comical trip to Corse reminiscent of A very bad trip.",
+          "similarity": 0.350889,
+          "reason": "Shares Comedy; Shared description terms: trip"
+        },
+        {
+          "id": 575100,
+          "title": "When Mom Is Away",
+          "year": 2019,
+          "language": "it",
+          "genres": "Comedy",
+          "overview_excerpt": "A father left in charge of his three children while mum goes away on a 10-day holiday… What could possibly go wrong?",
+          "similarity": 0.34754,
+          "reason": "Shares Comedy; Shared description terms: mum, marriage"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1327687,
+          "title": "Community: A Paintball Saga",
+          "year": 2011,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "In this thrilling two-part \"spaghetti western\" parody, Pierce Hawthorne seeks revenge on the study group during Greendale's annual paintball tournament, setting off a chain of betrayals and epic showdowns. As the stakes escalate, the group uncovers a sinister plot behind the tournament, forcing them",
+          "similarity": 1.0,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.2,
+          "reason": "Genre baseline: Shares Comedy; Shared description terms: young"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.125,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1245125,
+          "title": "Nathan for You: Finding Frances",
+          "year": 2017,
+          "language": "en",
+          "genres": "Documentary, Comedy",
+          "overview_excerpt": "A BILL GATES IMPERSONATOR’S CONFESSION WILL CHANGE EVERYTHING. Nathan attempts to help a Bill Gates impersonator reunite with his long-lost love.",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1327770,
+          "title": "Family Guy: Road to the Multiverse",
+          "year": 2009,
+          "language": "en",
+          "genres": "Animation, Comedy",
+          "overview_excerpt": "Brian and Stewie explore a series of alternate universes.",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Comedy"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 427033,
+        "title": "This Crazy Heart",
+        "year": 2017,
+        "language": "de",
+        "genres": "Drama",
+        "overview_excerpt": "When 30-ish rich kid Lenny has to take care of 15-year-old David, who’s suffering from heart disease, it’s the beginning of a wild adventure. Lenny fearlessly breaks all the rules to fulfill his young friend’s every wish."
+      },
+      "content_model_ms": 16.07,
+      "baseline_ms": 17.53,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 752717,
+          "title": "AYA",
+          "year": 2016,
+          "language": "qu",
+          "genres": "Drama",
+          "overview_excerpt": "On the hills of Peru, Juan, a 9-year-old kid, works in a salt mine in order to fulfill the last wish of his mother even though he distances himself from what he was taught.",
+          "similarity": 0.372482,
+          "reason": "Shares Drama; Shared description terms: fulfill, wish, kid"
+        },
+        {
+          "id": 237506,
+          "title": "The King",
+          "year": 2002,
+          "language": "el",
+          "genres": "Drama",
+          "overview_excerpt": "A 35-year old man, just released from jail, decides to make a clean break from the big city and his troubled past. He retreats to the abandoned village his father came from and moves into an old, collapsing house. Alone, far from the bigger village and doing petty jobs to survive, he will strive to ",
+          "similarity": 0.36401,
+          "reason": "Shares Drama; Shared description terms: true, story, based"
+        },
+        {
+          "id": 41261,
+          "title": "1 Litre of Tears",
+          "year": 2005,
+          "language": "ja",
+          "genres": "Drama",
+          "overview_excerpt": "15-year-old Aya Kito was an ordinary girl, the daughter of a family who works at a tofu shop, and a soon-to-be high schooler. However, odd things have been happening to Aya lately. She has been falling down often and walks strange. Her mother, Shioka, takes Aya to see the doctor. How will Aya react ",
+          "similarity": 0.360065,
+          "reason": "Shares Drama; Shared description terms: true, story, disease"
+        },
+        {
+          "id": 461515,
+          "title": "My Name Is Lenny",
+          "year": 2017,
+          "language": "en",
+          "genres": "Drama",
+          "overview_excerpt": "The life story of one of Britain's most notorious bare-knuckle fighters, Lenny McLean, also known as \"The Guv'nor\".",
+          "similarity": 0.356815,
+          "reason": "Shares Drama; Shared description terms: lenny"
+        },
+        {
+          "id": 841575,
+          "title": "Break Every Chain",
+          "year": 2021,
+          "language": "en",
+          "genres": "Drama",
+          "overview_excerpt": "Drowning in the depths of depression and sadness, burning with anger, and chained down by alcoholism, Jonathan couldn’t do it anymore. After the loss of his father as a young boy, facing countless horrific death scenes in the line of duty, and the death of his son, Jonathan turned to the world for a",
+          "similarity": 0.353711,
+          "reason": "Shares Drama; Shared description terms: true, story, based"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.2,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.125,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 278,
+          "title": "The Shawshank Redemption",
+          "year": 1994,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- in",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: based"
+        },
+        {
+          "id": 238,
+          "title": "The Godfather",
+          "year": 1972,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody r",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: care, based"
+        },
+        {
+          "id": 155,
+          "title": "The Dark Knight",
+          "year": 2008,
+          "language": "en",
+          "genres": "Drama, Action, Crime, Thriller",
+          "overview_excerpt": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos u",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: based"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 90056,
+        "title": "The Cameraman's Revenge",
+        "year": 1912,
+        "language": "ru",
+        "genres": "Animation",
+        "overview_excerpt": "A jilted husband takes his revenge by filming his wife and her lover and showing the result at the local cinema. This was one of Starewicz' first animated films, and stars a cast of animated beetles."
+      },
+      "content_model_ms": 10.54,
+      "baseline_ms": 13.52,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 256421,
+          "title": "Superman 75",
+          "year": 2013,
+          "language": "en",
+          "genres": "Animation",
+          "overview_excerpt": "An animated short about the 75 years of Superman.",
+          "similarity": 0.367763,
+          "reason": "Shares Animation; Shared description terms: animated, film"
+        },
+        {
+          "id": 576575,
+          "title": "The Penguins of Madagascar",
+          "year": 2009,
+          "language": "en",
+          "genres": "Animation",
+          "overview_excerpt": "Compilation of stories from the animated series \"Penguins of Madagascar\": \"Popcorn Panic\" and \"Gone in a Flash\".",
+          "similarity": 0.341646,
+          "reason": "Shares Animation; Shared description terms: animated"
+        },
+        {
+          "id": 128937,
+          "title": "A Colour Box",
+          "year": 1935,
+          "language": "en",
+          "genres": "Animation",
+          "overview_excerpt": "Animated shapes dance to Cuban music. This was one of the first animations to be painted directly onto the film.",
+          "similarity": 0.340328,
+          "reason": "Shares Animation; Shared description terms: animated"
+        },
+        {
+          "id": 105715,
+          "title": "Rhythm 21",
+          "year": 1921,
+          "language": "de",
+          "genres": "Animation",
+          "overview_excerpt": "Abstract animated short film. Grey and white squares change size and shape on a black background.",
+          "similarity": 0.335439,
+          "reason": "Shares Animation; Shared description terms: animated"
+        },
+        {
+          "id": 755741,
+          "title": "Elections",
+          "year": 1994,
+          "language": "hy",
+          "genres": "Animation",
+          "overview_excerpt": "Animated short about presidential elections of 1991 and its consequences in the Armenian people’s life under the rule of Pan-Armenian National Movement. Based on a song by Armenian poet and songwriter Ruben Hakhverdyan.",
+          "similarity": 0.316688,
+          "reason": "Shares Animation; Shared description terms: animated"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.2,
+          "reason": "Genre baseline: Shares Animation; Shared description terms: animated"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.2,
+          "reason": "Genre baseline: Shares Animation"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.125,
+          "reason": "Genre baseline: Shares Animation"
+        },
+        {
+          "id": 1327770,
+          "title": "Family Guy: Road to the Multiverse",
+          "year": 2009,
+          "language": "en",
+          "genres": "Animation, Comedy",
+          "overview_excerpt": "Brian and Stewie explore a series of alternate universes.",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Animation"
+        },
+        {
+          "id": 1256920,
+          "title": "The Hardest Thing",
+          "year": 2022,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "Anne's journey comes to an end.",
+          "similarity": 0.142857,
+          "reason": "Genre baseline: Shares Animation"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 809236,
+        "title": "Have You Ever Seen Fireflies?",
+        "year": 2021,
+        "language": "tr",
+        "genres": "Drama, Comedy",
+        "overview_excerpt": "Rebellious, irreverent wunderkind Gülseren navigates loneliness, love and loss against the current of political turmoil and social change."
+      },
+      "content_model_ms": 15.19,
+      "baseline_ms": 21.02,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 339954,
+          "title": "Have You Ever Seen Fireflies? - Theatre Play",
+          "year": 1999,
+          "language": "tr",
+          "genres": "Drama, Comedy",
+          "overview_excerpt": "Yılmaz Erdoğan's lauded stage play traces the life of wunderkind Gülseren as she navigates social and political change.",
+          "similarity": 0.539202,
+          "reason": "Shares Drama / Comedy; Shared description terms: wunderkind, navigates, political"
+        },
+        {
+          "id": 345874,
+          "title": "Stealing Cars",
+          "year": 2016,
+          "language": "en",
+          "genres": "Drama",
+          "overview_excerpt": "A rebellious teenager navigates his way through the juvenile court system.",
+          "similarity": 0.3502,
+          "reason": "Shares Drama; Shared description terms: navigates, rebellious"
+        },
+        {
+          "id": 18381,
+          "title": "It's Not Me, I Swear!",
+          "year": 2008,
+          "language": "fr",
+          "genres": "Comedy, Drama",
+          "overview_excerpt": "During the summer of 1968, Leon, a 10-year-old boy, navigates the hardships of young love, his lunatic mother's whims, and his urges to vandalize the house of his neighbors.",
+          "similarity": 0.331422,
+          "reason": "Shares Comedy / Drama; Shared description terms: navigates, love"
+        },
+        {
+          "id": 441384,
+          "title": "The Beach Bum",
+          "year": 2019,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "An irreverent comedy about the misadventures of Moondog, a rebellious stoner and lovable rogue who lives large.",
+          "similarity": 0.321427,
+          "reason": "Shares Comedy; Shared description terms: irreverent, rebellious"
+        },
+        {
+          "id": 915523,
+          "title": "Wildflower",
+          "year": 2023,
+          "language": "en",
+          "genres": "Comedy, Drama",
+          "overview_excerpt": "The story of Bea Johnson from birth to graduation as she navigates life with an intellectually disabled parent and an extended family who can't quite agree on the best way to help.",
+          "similarity": 0.319693,
+          "reason": "Shares Comedy / Drama; Shared description terms: navigates"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1327687,
+          "title": "Community: A Paintball Saga",
+          "year": 2011,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "In this thrilling two-part \"spaghetti western\" parody, Pierce Hawthorne seeks revenge on the study group during Greendale's annual paintball tournament, setting off a chain of betrayals and epic showdowns. As the stakes escalate, the group uncovers a sinister plot behind the tournament, forcing them",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Comedy / Drama"
+        },
+        {
+          "id": 1245125,
+          "title": "Nathan for You: Finding Frances",
+          "year": 2017,
+          "language": "en",
+          "genres": "Documentary, Comedy",
+          "overview_excerpt": "A BILL GATES IMPERSONATOR’S CONFESSION WILL CHANGE EVERYTHING. Nathan attempts to help a Bill Gates impersonator reunite with his long-lost love.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Comedy; Shared description terms: change, love"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 53877,
+        "title": "Kuruvi",
+        "year": 2008,
+        "language": "ta",
+        "genres": "Action, Comedy, Drama, Romance",
+        "overview_excerpt": "A son sets out to look for the man responsible for his father's disappearance, which is connected to a stolen diamond. Eventually, he steals the villain's diamond and also runs away with his sister."
+      },
+      "content_model_ms": 17.33,
+      "baseline_ms": 23.03,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 42268,
+          "title": "11 Harrowhouse",
+          "year": 1974,
+          "language": "en",
+          "genres": "Drama, Action, Comedy, Crime",
+          "overview_excerpt": "A small time diamond merchant jumps at the chance to supervise the purchase and cutting of a large first class diamond. But when the diamond is stolen from him, he is blackmailed into pulling off a major heist at the Diamond Exchange, located at 11 Harrowhouse.",
+          "similarity": 0.351996,
+          "reason": "Shares Drama / Action; Shared description terms: diamond, stolen"
+        },
+        {
+          "id": 156288,
+          "title": "Fool N Final",
+          "year": 2007,
+          "language": "hi",
+          "genres": "Action, Comedy",
+          "overview_excerpt": "A bunch of misfits and gangsters embarks on a journey to find a lost and stolen diamond.",
+          "similarity": 0.327326,
+          "reason": "Shares Action / Comedy; Shared description terms: diamond, stolen"
+        },
+        {
+          "id": 16513,
+          "title": "I-4: Loufa kai apallagi",
+          "year": 2008,
+          "language": "el",
+          "genres": "Action, Comedy",
+          "overview_excerpt": "Μια παρέα νεοσύλλεκτων -που ο καθένας για τους δικούς του λόγους θέλει να πάρει απαλλαγή από το στρατό- αναγκάζεται να υπηρετήσεις ως Ι4. Η παρέα θα βρεθεί σ' ένα ακριτικό νησί με διατεταγμένη υπηρεσία: Θα πρέπει να παίξουν τους \"λαγούς\" και να συνηπάρξουν με τους λοκατζήδες που ετοιμάζονται για μία",
+          "similarity": 0.298807,
+          "reason": "Shares Action / Comedy"
+        },
+        {
+          "id": 69661,
+          "title": "Dhool",
+          "year": 2003,
+          "language": "ta",
+          "genres": "Drama, Action, Romance",
+          "overview_excerpt": "Arumugham is an uneducated, good hearted, helpful village hick. Easwari is his childhood friend. A chemical factory in the village pollutes the local river and when all attempts to stop the factory waste from going to the drinking water falls flat, the villagers decide to send Arumugham to Chennai a",
+          "similarity": 0.291256,
+          "reason": "Shares Drama / Action; Same director: Dharani"
+        },
+        {
+          "id": 117029,
+          "title": "Bujjigaadu: Made in Chennai",
+          "year": 2008,
+          "language": "te",
+          "genres": "Drama, Romance, Action",
+          "overview_excerpt": "Bujji runs away from his home in his childhood because of a dispute with his girlfriend Chitti. He ends up in Chennai for 12 years, and the rest of the story is about how they meet now to make their love successful.",
+          "similarity": 0.289411,
+          "reason": "Shares Drama / Romance; Shared description terms: runs, away"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.125,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1327687,
+          "title": "Community: A Paintball Saga",
+          "year": 2011,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "In this thrilling two-part \"spaghetti western\" parody, Pierce Hawthorne seeks revenge on the study group during Greendale's annual paintball tournament, setting off a chain of betrayals and epic showdowns. As the stakes escalate, the group uncovers a sinister plot behind the tournament, forcing them",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.285714,
+          "reason": "Genre baseline: Shares Action / Comedy"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Action / Comedy"
+        },
+        {
+          "id": 1245125,
+          "title": "Nathan for You: Finding Frances",
+          "year": 2017,
+          "language": "en",
+          "genres": "Documentary, Comedy",
+          "overview_excerpt": "A BILL GATES IMPERSONATOR’S CONFESSION WILL CHANGE EVERYTHING. Nathan attempts to help a Bill Gates impersonator reunite with his long-lost love.",
+          "similarity": 0.2,
+          "reason": "Genre baseline: Shares Comedy"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 11627,
+        "title": "Münchhausen",
+        "year": 1943,
+        "language": "de",
+        "genres": "Fantasy, Comedy",
+        "overview_excerpt": "Wanting a lavish production to mark the 25th anniversary of UFA, the German film studio, Joseph Goebbels, director of the Nazi propaganda machine, commissioned an adaptation of Baron von Münchhausen‘s “autobiographical” stories. Baron von Münchhausen (1720-97) was an eccentric figure in European his"
+      },
+      "content_model_ms": 14.01,
+      "baseline_ms": 17.71,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 780142,
+          "title": "Courage & Stupidity",
+          "year": 2005,
+          "language": "en",
+          "genres": "Comedy, Fantasy",
+          "overview_excerpt": "A young director must find a way to make his movie after he accidentally breaks the film's main prop.",
+          "similarity": 0.301115,
+          "reason": "Shares Comedy / Fantasy; Shared description terms: director, film"
+        },
+        {
+          "id": 42426,
+          "title": "A spasso nel tempo - L'avventura continua",
+          "year": 1997,
+          "language": "it",
+          "genres": "Comedy, Fantasy",
+          "overview_excerpt": "The back-in-time misadventures of Walter and Ascanio are not finished. The defective time-travel machine will bring them from prehistory all the way to outer space, in a funny, light-hearted trip across the time.",
+          "similarity": 0.28411,
+          "reason": "Shares Comedy / Fantasy; Shared description terms: machine"
+        },
+        {
+          "id": 94702,
+          "title": "Dream of a Rarebit Fiend",
+          "year": 1906,
+          "language": "xx",
+          "genres": "Fantasy, Comedy",
+          "overview_excerpt": "A live-action film adaptation of the comic strip Dream of the Rarebit Fiend by American cartoonist Winsor McCay. This silent short film follows the established theme: the “Rarebit Fiend” gorges himself on rarebit and thus suffers spectacular hallucinatory dreams.",
+          "similarity": 0.283792,
+          "reason": "Shares Fantasy / Comedy; Shared description terms: adaptation, film"
+        },
+        {
+          "id": 27937,
+          "title": "The Very Same Munchhausen",
+          "year": 1979,
+          "language": "ru",
+          "genres": "Comedy, Drama, Fantasy",
+          "overview_excerpt": "A philosophical and poetic portrait of the famous (or maybe infamous?) Baron Munchhausen. His crazy, yet very merriment, stories, views and behavior is what sets him apart from others. He becomes alienated from the society that failed to grasp his brilliance. In fact, his brilliance is what underlin",
+          "similarity": 0.283162,
+          "reason": "Shares Comedy / Fantasy; Shared description terms: baron, lie, stories"
+        },
+        {
+          "id": 34279,
+          "title": "Cineman",
+          "year": 2009,
+          "language": "fr",
+          "genres": "Comedy, Fantasy",
+          "overview_excerpt": "A maths teacher acquires the power to travel into movies to save the woman of his dreams and bring her back to her correct film.",
+          "similarity": 0.278054,
+          "reason": "Shares Comedy / Fantasy; Shared description terms: film"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1327687,
+          "title": "Community: A Paintball Saga",
+          "year": 2011,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "In this thrilling two-part \"spaghetti western\" parody, Pierce Hawthorne seeks revenge on the study group during Greendale's annual paintball tournament, setting off a chain of betrayals and epic showdowns. As the stakes escalate, the group uncovers a sinister plot behind the tournament, forcing them",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.4,
+          "reason": "Genre baseline: Shares Fantasy / Comedy; Shared description terms: world"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Comedy / Fantasy"
+        },
+        {
+          "id": 1245125,
+          "title": "Nathan for You: Finding Frances",
+          "year": 2017,
+          "language": "en",
+          "genres": "Documentary, Comedy",
+          "overview_excerpt": "A BILL GATES IMPERSONATOR’S CONFESSION WILL CHANGE EVERYTHING. Nathan attempts to help a Bill Gates impersonator reunite with his long-lost love.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1327770,
+          "title": "Family Guy: Road to the Multiverse",
+          "year": 2009,
+          "language": "en",
+          "genres": "Animation, Comedy",
+          "overview_excerpt": "Brian and Stewie explore a series of alternate universes.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Comedy"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 35206,
+        "title": "Death in the Garden",
+        "year": 1956,
+        "language": "fr",
+        "genres": "Drama, Adventure",
+        "overview_excerpt": "In a remote Amazon jungle village, a group of angry diamond prospectors revolt when the local government undertakes a violent crackdown."
+      },
+      "content_model_ms": 14.79,
+      "baseline_ms": 19.8,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 9096,
+          "title": "Medicine Man",
+          "year": 1992,
+          "language": "en",
+          "genres": "Adventure, Drama",
+          "overview_excerpt": "An eccentric scientist working for a large drug company is working on a research project in the Amazon jungle. He sends for a research assistant and a gas chromatograph because he's close to a cure for cancer. When the assistant turns out to be a \"mere woman,\" he rejects her help. Meanwhile the bull",
+          "similarity": 0.339848,
+          "reason": "Shares Adventure / Drama; Shared description terms: amazon, jungle, rainforest"
+        },
+        {
+          "id": 336808,
+          "title": "Embrace of the Serpent",
+          "year": 2015,
+          "language": "es",
+          "genres": "Drama, Adventure",
+          "overview_excerpt": "The epic story of the first contact, encounter, approach, betrayal and, eventually, life-transcending friendship, between Karamakate, an Amazonian shaman, last survivor of his people, and two scientists that, over the course of 40 years, travel through the Amazon in search of a sacred plant that can",
+          "similarity": 0.3334,
+          "reason": "Shares Drama / Adventure; Shared description terms: amazon, rainforest, based"
+        },
+        {
+          "id": 66869,
+          "title": "Green Mansions",
+          "year": 1959,
+          "language": "en",
+          "genres": "Adventure, Drama, Romance",
+          "overview_excerpt": "A young Venezuelan idealist flees his native land to escape a revolution. Hoping to find peace, he goes to the mountains and the forests of the Amazon. There he encounters Rima, the Bird Girl, an orphan living a life of nature, who is feared by a local jungle tribe.",
+          "similarity": 0.332383,
+          "reason": "Shares Adventure / Drama; Shared description terms: amazon, jungle, rainforest"
+        },
+        {
+          "id": 46525,
+          "title": "Back from Eternity",
+          "year": 1956,
+          "language": "en",
+          "genres": "Adventure, Drama",
+          "overview_excerpt": "A South American plane loaded with an assortment of characters crash lands in a remote jungle area in the middle of a storm. The passengers then discover they are in an area inhabited by vicious cannibals and must escape before they are found. A remake of Five Came Back (1939).",
+          "similarity": 0.328651,
+          "reason": "Shares Adventure / Drama; Shared description terms: jungle, remote, rainforest"
+        },
+        {
+          "id": 9343,
+          "title": "Fitzcarraldo",
+          "year": 1982,
+          "language": "de",
+          "genres": "Drama, Adventure",
+          "overview_excerpt": "Fitzcarraldo is a dreamer who plans to build an opera house in Iquitos, in the Peruvian Amazon, so, in order to finance his project, he embarks on an epic adventure to collect rubber, a very profitable product, in a remote and unexplored region of the rainforest.",
+          "similarity": 0.326618,
+          "reason": "Shares Drama / Adventure; Shared description terms: amazon, remote, rainforest"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Adventure"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Adventure / Drama"
+        },
+        {
+          "id": 278,
+          "title": "The Shawshank Redemption",
+          "year": 1994,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- in",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: novel, book, based"
+        },
+        {
+          "id": 238,
+          "title": "The Godfather",
+          "year": 1972,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody r",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: novel, book, based"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 50236,
+        "title": "Almost Human",
+        "year": 1974,
+        "language": "it",
+        "genres": "Crime, Thriller",
+        "overview_excerpt": "A psychotic small-time criminal realizes that the everyday robberies, rapes and murders he commits aren't profitable enough, so he figures to hit the big time by kidnapping the daughter of a rich man."
+      },
+      "content_model_ms": 13.95,
+      "baseline_ms": 15.43,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 13848,
+          "title": "Stuck",
+          "year": 2007,
+          "language": "en",
+          "genres": "Crime, Thriller",
+          "overview_excerpt": "A young woman commits a hit-and-run, then finds her fate tied to her victim.",
+          "similarity": 0.361303,
+          "reason": "Shares Crime / Thriller; Shared description terms: commits, hit, car"
+        },
+        {
+          "id": 240916,
+          "title": "Reasonable Doubt",
+          "year": 2014,
+          "language": "en",
+          "genres": "Crime, Thriller",
+          "overview_excerpt": "When up-and-coming District Attorney Mitch Brockden commits a fatal hit-and-run, he feels compelled to throw the case against the accused criminal who was found with the body and blamed for the crime. Following the trial, Mitch's worst fears come true when he realizes that he acquitted a guilty man,",
+          "similarity": 0.331934,
+          "reason": "Shares Crime / Thriller; Shared description terms: commits, hit, realizes"
+        },
+        {
+          "id": 640484,
+          "title": "Valimai",
+          "year": 2022,
+          "language": "ta",
+          "genres": "Action, Crime, Thriller",
+          "overview_excerpt": "A honest cop tries to track down the brain behind a series of robberies and murders, but things turn personal when his family become pawns in the criminal's game.",
+          "similarity": 0.328509,
+          "reason": "Shares Crime / Thriller; Shared description terms: robberies, murders, criminal"
+        },
+        {
+          "id": 31640,
+          "title": "Blood and Wine",
+          "year": 1996,
+          "language": "en",
+          "genres": "Crime, Thriller",
+          "overview_excerpt": "A man who has failed as a father and husband commits a heist to make money for his fledging business, but things become complicated when his wife interferes.",
+          "similarity": 0.32355,
+          "reason": "Shares Crime / Thriller; Shared description terms: commits, man, robbery"
+        },
+        {
+          "id": 64109,
+          "title": "Paanch",
+          "year": 2003,
+          "language": "hi",
+          "genres": "Crime, Thriller",
+          "overview_excerpt": "Kidnapping plot gone wrong when four friends plans to kidnap their own friend who accidentally got killed.",
+          "similarity": 0.322633,
+          "reason": "Shares Crime / Thriller; Shared description terms: kidnapping"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 278,
+          "title": "The Shawshank Redemption",
+          "year": 1994,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- in",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Crime; Shared description terms: murder"
+        },
+        {
+          "id": 238,
+          "title": "The Godfather",
+          "year": 1972,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody r",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Crime"
+        },
+        {
+          "id": 155,
+          "title": "The Dark Knight",
+          "year": 2008,
+          "language": "en",
+          "genres": "Drama, Action, Crime, Thriller",
+          "overview_excerpt": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos u",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Crime / Thriller; Shared description terms: criminal"
+        },
+        {
+          "id": 240,
+          "title": "The Godfather Part II",
+          "year": 1974,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "In the continuing saga of the Corleone crime family, a young Vito Corleone grows up in Sicily and in 1910s New York. In the 1950s, Michael Corleone attempts to expand the family business into Las Vegas, Hollywood and Cuba.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Crime"
+        },
+        {
+          "id": 364150,
+          "title": "The Godfather Trilogy: 1901-1980",
+          "year": 1992,
+          "language": "en",
+          "genres": "Crime, Drama",
+          "overview_excerpt": "The multigenerational saga of the rise and fall of the Corleone crime family. Story is told in chronological order, and numerous scenes that were deleted from each film have been restored.",
+          "similarity": 0.333333,
+          "reason": "Genre baseline: Shares Crime"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 37523,
+        "title": "Envy",
+        "year": 2009,
+        "language": "tr",
+        "genres": "Drama",
+        "overview_excerpt": "Seniha lives with her brother Halit and his wife Mükerrem. When Nüzhet, the handsome son of the richest family in town, sets his eyes on the married Mükerrem, she is at first disgusted with Nüzhet’s overt sexual innuendo. However, it isn’t long before Mükerrem yields to her lust and thus they embark"
+      },
+      "content_model_ms": 16.01,
+      "baseline_ms": 16.96,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 101995,
+          "title": "Inside",
+          "year": 2012,
+          "language": "tr",
+          "genres": "Drama",
+          "overview_excerpt": "A man's life, thoughts, feelings and his very own darkness... Adapted from Dostoevsky's novel \"Notes from Underground\", Demirkubuz follows Muharrem as he gets himself invited to a party where he is not welcome, just to find himself disgusted.",
+          "similarity": 0.390483,
+          "reason": "Shares Drama; Same director: Zeki Demirkubuz"
+        },
+        {
+          "id": 79084,
+          "title": "The Confession",
+          "year": 2001,
+          "language": "tr",
+          "genres": "Drama",
+          "overview_excerpt": "A taut, beautifully acted psychological drama about a husband who suspects his wife of having an affair, but is terrified that confronting her about it might prove she really is.",
+          "similarity": 0.372053,
+          "reason": "Shares Drama; Same director: Zeki Demirkubuz"
+        },
+        {
+          "id": 41187,
+          "title": "Fate",
+          "year": 2001,
+          "language": "tr",
+          "genres": "Drama",
+          "overview_excerpt": "Musa, a customs clerk, lives quietly with his mother. Tragedy and change come for him, as they do for everyone, and he must confront his own attitude towards life’s absurdity.",
+          "similarity": 0.368547,
+          "reason": "Shares Drama; Same director: Zeki Demirkubuz"
+        },
+        {
+          "id": 52111,
+          "title": "The Small Town",
+          "year": 1997,
+          "language": "tr",
+          "genres": "Drama",
+          "overview_excerpt": "Told from the perspective of two children, and in four parts which run parallel to seasons, The Small Town describes the relationships between members of a small-town family. Both brother and sister witness the complexities of the adult world, as well as the mysteries of life and nature.",
+          "similarity": 0.350022,
+          "reason": "Shares Drama; Shared description terms: turkey, brother, town"
+        },
+        {
+          "id": 31413,
+          "title": "Innocence",
+          "year": 1997,
+          "language": "tr",
+          "genres": "Drama",
+          "overview_excerpt": "Yusuf is released from prison after serving a ten year sentence. Because of unexpected problems at his sister’s house, he finds himself in a cheap hotel where he meets a man, a woman, and a child who will change his life in unexpected ways…",
+          "similarity": 0.344971,
+          "reason": "Shares Drama; Same director: Zeki Demirkubuz"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.2,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.125,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: finally"
+        },
+        {
+          "id": 278,
+          "title": "The Shawshank Redemption",
+          "year": 1994,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- in",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: long, wife"
+        },
+        {
+          "id": 238,
+          "title": "The Godfather",
+          "year": 1972,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody r",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: family, son"
+        },
+        {
+          "id": 155,
+          "title": "The Dark Knight",
+          "year": 2008,
+          "language": "en",
+          "genres": "Drama, Action, Crime, Thriller",
+          "overview_excerpt": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos u",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: sets"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 120811,
+        "title": "K-On! The Movie",
+        "year": 2011,
+        "language": "ja",
+        "genres": "Animation, Family, Adventure, Comedy, Music",
+        "overview_excerpt": "Graduation draws near for Yui, Ritsu, Mio and Tsumugi, the four 3rd-year students of the Light Music Club. They, together with Azusa, decide to go on a post-graduation trip. Their destination, decided by Lot, is London!"
+      },
+      "content_model_ms": 15.14,
+      "baseline_ms": 19.36,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 257475,
+          "title": "Tamako Love Story",
+          "year": 2014,
+          "language": "ja",
+          "genres": "Romance, Animation, Comedy",
+          "overview_excerpt": "Devoted to her family’s rice-cake–making business and the high school baton club, Tamako is a little slow when it comes to love. She’s oblivious to her childhood friend Mochizo’s affections, even though all their friends know. With graduation closing in and Mochizo leaving for Tokyo, will Tamako rea",
+          "similarity": 0.295234,
+          "reason": "Shares Animation / Comedy; Same director: Naoko Yamada"
+        },
+        {
+          "id": 352186,
+          "title": "Good Kids",
+          "year": 2016,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "Four high school students look to redefine themselves after graduation.",
+          "similarity": 0.275177,
+          "reason": "Shares Comedy; Shared description terms: graduation, students"
+        },
+        {
+          "id": 346034,
+          "title": "3 Idiotas",
+          "year": 2017,
+          "language": "es",
+          "genres": "Family, Comedy",
+          "overview_excerpt": "A group of friends embark on an adventure to find a classmate from university who disappeared without a trace on graduation day.",
+          "similarity": 0.270785,
+          "reason": "Shares Family / Comedy; Shared description terms: graduation"
+        },
+        {
+          "id": 11619,
+          "title": "Flushed Away",
+          "year": 2006,
+          "language": "en",
+          "genres": "Adventure, Animation, Comedy, Family",
+          "overview_excerpt": "London high-society mouse, Roddy is flushed down the toilet by Sid, a common sewer rat. Hang on for a madcap adventure deep in the sewer bowels of Ratropolis, where Roddy meets the resourceful Rita, the rodent-hating Toad and his faithful thugs, Spike and Whitey.",
+          "similarity": 0.25671,
+          "reason": "Shares Adventure / Animation; Shared description terms: london, england"
+        },
+        {
+          "id": 292177,
+          "title": "My Little Pony: Equestria Girls - Rainbow Rocks",
+          "year": 2014,
+          "language": "en",
+          "genres": "Family, Animation, Music",
+          "overview_excerpt": "Music rules and rainbows rock as Twilight Sparkle and pals compete for the top spot in the Canterlot High \"Mane Event\" talent show. The girls must rock their way to the top, and outshine rival Adagio Dazzle and her band The Dazzlings, to restore harmony back to Canterlot High.",
+          "similarity": 0.256697,
+          "reason": "Shares Family / Animation; Shared description terms: music, girls, high"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.111111,
+          "reason": "Genre baseline: Shares Animation"
+        },
+        {
+          "id": 1327687,
+          "title": "Community: A Paintball Saga",
+          "year": 2011,
+          "language": "en",
+          "genres": "Comedy",
+          "overview_excerpt": "In this thrilling two-part \"spaghetti western\" parody, Pierce Hawthorne seeks revenge on the study group during Greendale's annual paintball tournament, setting off a chain of betrayals and epic showdowns. As the stakes escalate, the group uncovers a sinister plot behind the tournament, forcing them",
+          "similarity": 0.2,
+          "reason": "Genre baseline: Shares Comedy"
+        },
+        {
+          "id": 1200923,
+          "title": "Avatar: The Last Airbender",
+          "year": 2005,
+          "language": "en",
+          "genres": "Animation, Fantasy, Adventure, Action, Comedy",
+          "overview_excerpt": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+          "similarity": 0.428571,
+          "reason": "Genre baseline: Shares Animation / Adventure"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.444444,
+          "reason": "Genre baseline: Shares Adventure / Animation"
+        },
+        {
+          "id": 1245125,
+          "title": "Nathan for You: Finding Frances",
+          "year": 2017,
+          "language": "en",
+          "genres": "Documentary, Comedy",
+          "overview_excerpt": "A BILL GATES IMPERSONATOR’S CONFESSION WILL CHANGE EVERYTHING. Nathan attempts to help a Bill Gates impersonator reunite with his long-lost love.",
+          "similarity": 0.166667,
+          "reason": "Genre baseline: Shares Comedy"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    },
+    {
+      "query": {
+        "id": 1004895,
+        "title": "Victim",
+        "year": 2022,
+        "language": "sk",
+        "genres": "Drama",
+        "overview_excerpt": "When the son of Ukrainian immigrant Irina is attacked, the whole city stands up in solidarity with her family and condemns their Roma neighbors, who allegedly committed the crime. But soon another truth starts to emerge."
+      },
+      "content_model_ms": 14.72,
+      "baseline_ms": 17.04,
+      "top5_overlap_with_baseline": 0,
+      "filtered_result_count": 5,
+      "recommendations": [
+        {
+          "id": 34615,
+          "title": "Cry, the Beloved Country",
+          "year": 1995,
+          "language": "en",
+          "genres": "Drama",
+          "overview_excerpt": "A South-African preacher goes to search for his wayward son who has committed a crime in the big city.",
+          "similarity": 0.369294,
+          "reason": "Shares Drama; Shared description terms: committed, crime, city"
+        },
+        {
+          "id": 82941,
+          "title": "Breathing",
+          "year": 2011,
+          "language": "de",
+          "genres": "Drama",
+          "overview_excerpt": "Through his work at a morgue, an incarcerated young man trying to build a new life starts to come to terms with the crime he committed.",
+          "similarity": 0.352645,
+          "reason": "Shares Drama; Shared description terms: committed, starts, crime"
+        },
+        {
+          "id": 589884,
+          "title": "Roof to Roof",
+          "year": 2001,
+          "language": "hy",
+          "genres": "Drama",
+          "overview_excerpt": "A story of a single father, his relationships with his family, and his struggles to make ends meet as an immigrant in urban America.",
+          "similarity": 0.349264,
+          "reason": "Shares Drama; Shared description terms: immigrant, family"
+        },
+        {
+          "id": 42457,
+          "title": "A Doll's House",
+          "year": 1973,
+          "language": "en",
+          "genres": "Drama",
+          "overview_excerpt": "Nora Helmer has years earlier committed a forgery in order to save the life of her authoritarian husband Torvald. Now she is being blackmailed, and lives in fear of her husband finding out, and of the shame such a revelation would bring to his career. But, when the truth comes out, Nora is shocked t",
+          "similarity": 0.346589,
+          "reason": "Shares Drama; Shared description terms: stands, committed, truth"
+        },
+        {
+          "id": 284041,
+          "title": "Harano Sur",
+          "year": 1957,
+          "language": "bn",
+          "genres": "Drama",
+          "overview_excerpt": "An amnesiac after a train accident, Alok Mukherjee (Uttam Kumar) is rescued on escaping from the asylum where he is admitted by doctor Roma Banerjee (Suchitra Sen) who takes him to her father's (Pahadi Sanyal) country house in a village called Palaspur. There, while treating him she falls for him an",
+          "similarity": 0.339903,
+          "reason": "Shares Drama; Shared description terms: roma"
+        }
+      ],
+      "baseline": [
+        {
+          "id": 1330529,
+          "title": "ScoobyNatural",
+          "year": 2018,
+          "language": "en",
+          "genres": "Horror, Drama, Animation, Mystery, TV Movie",
+          "overview_excerpt": "Sam, Dean, and Castiel are transported into the animated world of Scooby Doo where they join forces with the Scooby gang to solve a ghostly mystery",
+          "similarity": 0.2,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 1256922,
+          "title": "True Colors",
+          "year": 2021,
+          "language": "en",
+          "genres": "Action, Adventure, Animation, Comedy, Drama, Family, Fantasy, Science Fiction",
+          "overview_excerpt": "The gang travels to Newtopia to say their goodbyes and finally send all three girls home. However, someone has other plans.",
+          "similarity": 0.125,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 278,
+          "title": "The Shawshank Redemption",
+          "year": 1994,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- in",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Drama"
+        },
+        {
+          "id": 238,
+          "title": "The Godfather",
+          "year": 1972,
+          "language": "en",
+          "genres": "Drama, Crime",
+          "overview_excerpt": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody r",
+          "similarity": 0.5,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: crime, family, son"
+        },
+        {
+          "id": 155,
+          "title": "The Dark Knight",
+          "year": 2008,
+          "language": "en",
+          "genres": "Drama, Action, Crime, Thriller",
+          "overview_excerpt": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos u",
+          "similarity": 0.25,
+          "reason": "Genre baseline: Shares Drama; Shared description terms: crime, soon"
+        }
+      ],
+      "relevance_review": {
+        "status": "not_yet_judged",
+        "note": "Examples are available for review; no human preference labels are assumed."
+      }
+    }
+  ]
+}
