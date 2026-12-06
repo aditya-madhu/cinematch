@@ -6,6 +6,7 @@ index. Each test selects its page and relevant inputs explicitly.
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -36,6 +37,13 @@ def comparison_count(app) -> int:
         if match:
             return int(match.group(1).replace(",", ""))
     raise AssertionError("The comparison page did not render its eligible movie count.")
+
+
+def assert_svg_scatter(chart) -> None:
+    """The shipped browser may have no WebGL context; inspect actual Plotly traces."""
+    traces = json.loads(chart.proto.spec)["data"]
+    assert traces, "Expected a populated scatter plot."
+    assert all(trace.get("type") == "scatter" for trace in traces), "Scatter plots must use SVG, not scattergl/WebGL."
 
 
 def test_discovery_load_real_search_and_empty_results(app):
@@ -78,6 +86,7 @@ def test_rating_vote_threshold_changes_eligible_collection(app):
     lower_threshold_count = comparison_count(app)
     assert lower_threshold_count > 0
     assert len(app.get("plotly_chart")) == 2
+    assert_svg_scatter(app.get("plotly_chart")[0])
 
     app.select_slider(key="compare_votes").set_value(1000).run()
     assert_healthy(app)
@@ -89,4 +98,5 @@ def test_insights_render_against_the_real_catalogue(app):
     app.radio(key="page").set_value("Insights").run()
     assert_healthy(app)
     assert len(app.get("plotly_chart")) == 5
+    assert_svg_scatter(app.get("plotly_chart")[-1])
     assert any("Cinema through the years" in heading.value for heading in app.subheader)

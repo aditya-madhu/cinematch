@@ -30,7 +30,11 @@ Checks cover self matches, repeated movie/IMDb identifiers, score bounds, explan
 
 ## Relevance review
 
-No Precision@5, NDCG or recommendation accuracy is reported because the catalogue supplies no independent relevance labels. The JSON report contains seed descriptions, both methods' top five results and explanations for a human reviewer. A future evaluation can collect blinded relevance judgments and compare the two rankings.
+No Precision@5, NDCG or recommendation accuracy is reported because the catalogue supplies no independent relevance labels. The JSON contains seed descriptions, both methods' top-five results, and their explanations.
+
+A subsequent [exploratory automated metadata review](relevance_review.md) examined all 100 content-model results in this snapshot and recorded **34 strong, 47 partial, and 19 weak** judgments. The review is not a blind human assessment or a user-preference evaluation, and it does not establish superiority over the baseline. Its catalogue and evaluation checksums identify the exact examples reviewed; the judgments do not automatically apply to regenerated reports.
+
+The JSON's per-example `relevance_review.status = "not_yet_judged"` values preserve the state of the original benchmark export. They do not include the later automated annotations, which are maintained separately in the review document. Human preference judgments remain unavailable.
 
 | Seed | Language | Content model top five | Genre baseline top five |
 | --- | --- | --- | --- |

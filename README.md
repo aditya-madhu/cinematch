@@ -8,13 +8,19 @@
 [![CI](https://github.com/aditya-madhu/cinematch/actions/workflows/ci.yml/badge.svg)](https://github.com/aditya-madhu/cinematch/actions/workflows/ci.yml)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-F2C76E)](LICENSE)
 
-<!-- LIVE_APP_LINK -->
+**[Open the live app](https://cinematch-aditya.streamlit.app/)** · [Source code](https://github.com/aditya-madhu/cinematch)
 
 CineMatch turns a large, messy movie dataset into an interactive collection you can explore. Find a title, follow connections in its story and creators, compare IMDb and TMDB scores, and investigate the patterns across the catalogue.
 
 The app combines **explainable content recommendations**, **two-platform rating comparisons**, and a **documented data preparation pipeline**. It runs without a movie-metadata API key or a user account; posters load from TMDB when an internet connection is available.
 
-<!-- SCREENSHOTS -->
+## Live app screenshots
+
+Captured from the deployed Streamlit application.
+
+![Discover page with catalogue filters](docs/images/discover.jpg)
+
+![Spirited Away recommendations with metadata explanations](docs/images/similar_movies.jpg)
 
 ## Explore the app
 
@@ -161,9 +167,11 @@ The evaluation script uses a diverse set of 20 catalogue titles and records quer
 
 Use `python scripts/evaluate.py --fit` to benchmark rebuilding the index instead of loading the prepared artifacts. Measurements describe the evaluation environment; deployed performance can differ.
 
-**Recommendation relevance is not the same as passing software checks.** The source has no independent relevance judgments or individual user histories, so the project does not report invented recommendation accuracy, Precision@5, or NDCG. The saved examples support human review; a future comparison can collect blinded relevance judgments for both methods.
+**Recommendation relevance is not the same as passing software checks.** The source has no independent relevance labels or individual user histories, so the project does not report recommendation accuracy, Precision@5, or NDCG.
 
-The separate [qualitative metadata review](docs/relevance_review.md) inspects all 100 saved content-model recommendations and documents both useful matches and semantic mistakes. Its 34 strong, 47 partial, and 19 weak judgments are exploratory assessments by an automated reviewer, not human preference labels or an accuracy estimate. The original evaluation JSON is preserved unchanged; its `not_yet_judged` fields refer to the planned independent human review.
+A separate [exploratory metadata review](docs/relevance_review.md) inspected all 100 content-model results from the recorded 20-query evaluation. An automated reviewer classified **34 as strong, 47 as partial, and 19 as weak** connections using the stored movie metadata. These are qualitative judgments from a deliberately selected sample, not measurements of viewer satisfaction or general recommendation accuracy. The baseline was not comprehensively labeled, so this review does not establish that the content model outperforms it. The report includes concrete failure cases and identifies the exact evaluation snapshot it reviews.
+
+The original evaluation JSON is preserved unchanged. Its `not_yet_judged` fields record the benchmark export state and do not include the later automated annotations, which are maintained in the separate review. Human preference judgments remain unavailable; a future comparison can collect blinded relevance judgments for both methods.
 
 ## Deploy on Streamlit Community Cloud
 
@@ -185,7 +193,7 @@ The app does not require secrets or a TMDB API key. If the catalogue is changed,
 | [scripts/evaluate.py](scripts/evaluate.py) | Evaluation measurements and review examples |
 | [data/](data/) | Curated catalogue, index, audit, and evaluation outputs |
 | [tests/](tests/) | Data, recommender, and application checks |
-| [docs/](docs/) | Data contract, preparation report, and evaluation details |
+| [docs/](docs/) | Data contract, preparation report, measured evaluation, and exploratory relevance review |
 | [.github/workflows/ci.yml](.github/workflows/ci.yml) | Continuous integration |
 
 ## Scope and limitations

@@ -341,7 +341,7 @@ def comparison_page(movies: pd.DataFrame) -> None:
     left, right = st.columns([1.2, 1])
     with left:
         sample = results.sort_values("imdb_votes", ascending=False).head(5000)
-        scatter = px.scatter(sample, x="tmdb_rating", y="imdb_rating", color="rating_gap",
+        scatter = px.scatter(sample, x="tmdb_rating", y="imdb_rating", color="rating_gap", render_mode="svg",
                              color_continuous_scale=["#8BA7F2", "#B6D0C8", TEAL], color_continuous_midpoint=0,
                              hover_name="title", hover_data={"year": True, "imdb_votes": ":,", "tmdb_votes": ":,", "rating_gap": ":.2f"},
                              labels={"tmdb_rating": "TMDB score", "imdb_rating": "IMDb score", "rating_gap": "IMDb − TMDB"})
@@ -432,7 +432,7 @@ def insights_page(movies: pd.DataFrame) -> None:
             st.info("No usable budget and revenue pairs in this selection.")
         else:
             sample = financial.sort_values("imdb_votes", ascending=False).head(5000)
-            fig = px.scatter(sample, x="budget", y="revenue", log_x=True, log_y=True, hover_name="title", hover_data=["year"],
+            fig = px.scatter(sample, x="budget", y="revenue", log_x=True, log_y=True, hover_name="title", hover_data=["year"], render_mode="svg",
                              color_discrete_sequence=[GOLD], labels={"budget": "Reported budget (log scale)", "revenue": "Reported revenue (log scale)"})
             fig.update_traces(marker={"opacity": .6, "size": 6})
             st.plotly_chart(chart_theme(fig, 380), width="stretch", config={"displayModeBar": False})

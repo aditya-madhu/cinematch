@@ -219,7 +219,9 @@ def main() -> None:
         f"Mean top-five overlap with the baseline: **{m['mean_top5_overlap_with_baseline']} movies**. This describes how results differ; it is not evidence that either ranking is better.", "",
         "Checks cover self matches, repeated movie/IMDb identifiers, score bounds, explanations, and language/runtime/year/rating/vote filters. The seed set intentionally covers languages, eras and different voting volumes.", "",
         "## Relevance review", "",
-        "No Precision@5, NDCG or recommendation accuracy is reported because the catalogue supplies no independent relevance labels. The JSON report contains seed descriptions, both methods' top five results and explanations for a human reviewer. A future evaluation can collect blinded relevance judgments and compare the two rankings.", "",
+        "No Precision@5, NDCG or recommendation accuracy is reported because the catalogue supplies no independent relevance labels. The JSON contains seed descriptions, both methods' top-five results, and their explanations.", "",
+        "A separate [exploratory automated metadata review](relevance_review.md) records qualitative annotations for its own specified evaluation snapshot. It applies only to the catalogue and evaluation checksums recorded there; regenerated reports may contain different examples. That review is not a blind human assessment or a user-preference evaluation, and it does not establish superiority over the baseline.", "",
+        "The JSON's per-example `relevance_review.status = \"not_yet_judged\"` values record the benchmark export state and do not embed annotations from a separate review. Human preference judgments remain unavailable; a future evaluation can collect blinded relevance judgments for both methods.", "",
         "| Seed | Language | Content model top five | Genre baseline top five |",
         "| --- | --- | --- | --- |",
     ]
