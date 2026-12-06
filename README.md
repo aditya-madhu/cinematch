@@ -22,6 +22,8 @@ Captured from the deployed Streamlit application.
 
 ![Spirited Away recommendations with metadata explanations](docs/images/similar_movies.jpg)
 
+See the [deployment report](docs/deployment.md) for all four live views and the verified hosting configuration.
+
 ## Explore the app
 
 | Page | What you can do |
