@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "model_version": "sparse-content-v2",
+  "catalogue_sha256": "1574a2741803e36e82e69a01ca3b214242f6574986d6c8e4fb0d365dd8dce1b3",
+  "row_count": 50000,
+  "feature_count": 139463,
+  "overview_features": 20000,
+  "keyword_features": 8000,
+  "weights": {
+    "overview": 0.55,
+    "keywords": 0.1,
+    "genres": 0.25,
+    "people": 0.1
+  },
+  "text_ngram_range": [
+    1,
+    1
+  ],
+  "index_build_seconds": 2.339488,
+  "sparse_index_bytes": 15138476,
+  "files": {
+    "features.npz": {
+      "sha256": "72850ea728d4988bf10f9d41839c24558de6d937f5a67174403092b60af0b95f",
+      "bytes": 9722840
+    },
+    "ids.npy": {
+      "sha256": "138c29a5165c6f3ade7f607fbbcfc4da01e753c74f62d29256c82ee77b2ab09a",
+      "bytes": 400128
+    },
+    "overview_idf.npy": {
+      "sha256": "9cc4ca7cb3869a9d4587e3d38918e78742eb9191cf8e71c731496f8ff7288876",
+      "bytes": 80128
+    },
+    "keywords_idf.npy": {
+      "sha256": "e43d45d310065495aaf970ed1aab79880f137a4db491b882a694333bc2598ec2",
+      "bytes": 32128
+    },
+    "terms.json": {
+      "sha256": "b03f61ea7c0e5b0b0cd746b5c40bc7cc1e2d8a6305a0e47ff1c4e99011497427",
+      "bytes": 281944
+    }
+  }
+}
