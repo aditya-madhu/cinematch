@@ -1,6 +1,7 @@
 :root{--ink:#080e19;--panel:#111b2b;--line:#263349;--cream:#f5f2e9;--muted:#a7b5c8;--teal:#5ce0c3;--gold:#f2c76e}
 .stApp{background:radial-gradient(ellipse at 83% 0%,rgba(29,78,85,.19),transparent 42%),#080e19}
-.block-container{padding:1.9rem 2.6rem 3rem;max-width:1510px}
+/* Keep the brand below Streamlit's toolbar, including at mobile widths. */
+.block-container{padding:4.75rem 2.6rem 3rem;max-width:1510px}
 header[data-testid="stHeader"]{background:rgba(8,14,25,.88)}
 [data-testid="stSidebar"]{background:#0c1422;border-right:1px solid #1e2b3e}
 [data-testid="stSidebar"] .block-container{padding-top:1.8rem}
@@ -71,4 +72,4 @@ p,li{line-height:1.6}
 [data-testid="stTextInput"] input,[data-testid="stSelectbox"] div[data-baseweb="select"]{border-radius:8px}
 @media(min-width:1500px){.cm-poster{height:280px}}
 @media(max-width:1100px){.cm-filmstrip div:nth-child(3){display:none}.cm-filmstrip div{width:88px;height:145px}.cm-hero{padding:1.6rem}.block-container{padding-left:1.5rem;padding-right:1.5rem}.cm-poster{height:220px}}
-@media(max-width:760px){.block-container{padding:1.1rem .9rem 2rem}.cm-hero{padding:1.35rem;min-height:auto}.cm-filmstrip{display:none}.cm-hero h1{font-size:2.25rem!important}.cm-edition{display:none}.cm-metrics{grid-template-columns:repeat(2,1fr)}.cm-metric{padding:.8rem}.cm-metric strong{font-size:1.25rem}.st-key-primary_navigation [data-testid="stRadio"] label{padding:.4rem .5rem!important}.st-key-primary_navigation [data-testid="stRadio"] label p{font-size:.76rem}.cm-movie-title{height:auto;min-height:1.4em}.cm-poster{height:300px}.cm-footer{font-size:.68rem}}
+@media(max-width:760px){.block-container{padding:4.75rem .9rem 2rem}.cm-hero{padding:1.35rem;min-height:auto}.cm-filmstrip{display:none}.cm-hero h1{font-size:2.25rem!important}.cm-edition{display:none}.cm-metrics{grid-template-columns:repeat(2,1fr)}.cm-metric{padding:.8rem}.cm-metric strong{font-size:1.25rem}.st-key-primary_navigation [data-testid="stRadio"] label{padding:.4rem .5rem!important}.st-key-primary_navigation [data-testid="stRadio"] label p{font-size:.76rem}.cm-movie-title{height:auto;min-height:1.4em}.cm-poster{height:300px}.cm-footer{font-size:.68rem}}
