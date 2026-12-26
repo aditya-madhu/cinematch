@@ -154,6 +154,18 @@ The preparation step writes the catalogue, audit, aggregate summaries, and [data
 
 Install development dependencies and run the checks:
 
+**Windows PowerShell**
+
+If you followed the Windows setup above, run these commands from the repository root. This keeps the evaluation script and pytest in the same environment as the app.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/evaluate.py
+```
+
+**macOS or Linux with the virtual environment activated**
+
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
