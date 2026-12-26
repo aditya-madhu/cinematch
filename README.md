@@ -35,6 +35,15 @@ See the [deployment report](docs/deployment.md) for all four live views and the 
 
 Movie detail panels show the overview, cast, director, runtime, both ratings and vote counts, and links to the original TMDB and IMDb records. Missing posters and empty results have dedicated fallback states.
 
+### When no films appear
+
+| What you see | What to try |
+| --- | --- |
+| Discover finds no films | Try a shorter search and widen the release year range. Add filters back one at a time. |
+| Similar Movies cannot find the starting movie | Search for part of the title or a cast member. Select the starting film before adjusting recommendation filters. |
+| The starting movie appears but has no matches | Broaden the language or genre selection and lower the minimum rating. The starting movie itself is excluded. |
+| Ratings Comparison has no rows | Lower **Minimum votes on each platform**. A film with many IMDb votes can still fall below the TMDB threshold. |
+
 ## A curated collection, with its preparation documented
 
 The source is [TMDB + IMDb Merged Movies Dataset](https://www.kaggle.com/datasets/ggtejas/tmdb-imdb-merged-movies-dataset) by **Tejas Garg / ggtejas**, recorded as **Kaggle version 608**. The preparation cutoff is **6 December 2026**.
